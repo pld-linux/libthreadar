@@ -6,12 +6,12 @@
 Summary:	C++ classes to work with threads
 Summary(pl.UTF-8):	Klasy C++ do pracy z wątkami
 Name:		libthreadar
-Version:	1.4.0
+Version:	1.6.1
 Release:	1
 License:	LGPL v3+
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/libthreadar/%{name}-%{version}.tar.gz
-# Source0-md5:	88c53a1981d91c22e56e122c609e1c11
+# Source0-md5:	0c09e71e88284b0606f884b952d110a7
 URL:		https://libthreadar.sourceforge.net/
 BuildRequires:	autoconf >= 2.69
 BuildRequires:	automake
@@ -19,7 +19,6 @@ BuildRequires:	libtool >= 2:1.5
 %{?with_apidocs:BuildRequires:	doxygen >= 1.3}
 BuildRequires:	libstdc++-devel >= 6:4.7
 BuildRequires:	rpm-build >= 4.6
-BuildRequires:	sed >= 4.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -71,9 +70,6 @@ Dokumentacja API biblioteki libthreadar.
 
 %prep
 %setup -q
-
-# don't use static linking
-%{__sed} -i -e '/ = -all-static$/d' doc/examples/Makefile.am
 
 %build
 %{__libtoolize}
